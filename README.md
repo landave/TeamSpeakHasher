@@ -80,4 +80,4 @@ TeamSpeakHasher is licensed under the MIT license. See `LICENSE` for more inform
     
 ## Credits
 
-The original SHA1 implementation has been replaced with a faster SHA-256 implementation based on Brad Conte's [crypto-algorithms](https://github.com/B-Con/crypto-algorithms).
+An unoptimized SHA1 implementation (see `Kernel.h`) has been reused from the [hashcat](https://hashcat.net/hashcat/) project.

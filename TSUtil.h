@@ -22,7 +22,7 @@ SOFTWARE.
 #ifndef TSUTIL_H_
 #define TSUTIL_H_
 
-#include "sha256.h"
+#include "sha1.h"
 
 #include <cstdint>
 #include <string>
@@ -58,22 +58,20 @@ public:
 
   static uint8_t getDifficulty(const std::string& publickey, uint64_t counter) {
     std::string hashinput;
-    hashinput.reserve(publickey.size() + 32);
+    hashinput.reserve(publickey.size() + 20);
     hashinput.append(publickey);
     hashinput.append(std::to_string(counter));
 
-    SHA256_CTX ctx;
-    sha256_init(&ctx);
-    sha256_update(&ctx, reinterpret_cast<const BYTE*>(hashinput.data()), hashinput.size());
-    BYTE hash[SHA256_BLOCK_SIZE];
-    sha256_final(&ctx, hash);
+    SHA1 ctx;
+    ctx.update(hashinput);
+    std::vector<uint8_t> hash = ctx.final();
 
     uint8_t zerobytes = 0;
-    while (zerobytes < SHA256_BLOCK_SIZE && hash[zerobytes] == 0) {
+    while (zerobytes < 20 && hash[zerobytes] == 0) {
       zerobytes++;
     }
     uint8_t zerobits = 0;
-    if (zerobytes < SHA256_BLOCK_SIZE) {
+    if (zerobytes < 20) {
       uint8_t lastbyte = hash[zerobytes];
       while ((lastbyte & 1) == 0) {
         zerobits++;
